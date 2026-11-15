@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     Halaman Analisis — AudioAmp Lab
+     File ini cuma mengurus 1 halaman saja: perbandingan tabung vs transistor (tombol interaktif + tabel).
+     Pasangannya: analisis.css (tampilan) dan analisis.js (interaksi),
+     semuanya ada di folder yang sama dengan file ini.
+     ============================================================ -->
+<html lang="id">
+<head>
+  <!-- Pengaturan dasar: huruf UTF-8 dan tampilan responsif di HP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AudioAmp Lab — Museum Digital & Analisis Rekayasa Penguat Sinyal Audio. Lab Server Indonesia." />
+  <!-- Judul yang muncul di tab browser -->
+  <title>Analisis Perbandingan — AudioAmp Lab</title>
+  <!-- File CSS khusus halaman ini -->
+  <link rel="stylesheet" href="analisis.css" />
+  <!-- Font dari Google Fonts: Orbitron untuk judul, Poppins untuk isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR (bilah navigasi paling atas, sama di semua halaman) =====
+       Isinya: logo, menu 7 halaman, lencana server, dan tombol hamburger untuk HP.
+       Link yang sedang dibuka dikasih class 'active' supaya warnanya oranye. -->
+  <header class="navbar">
+    <!-- Logo: titik oranye berdenyut + tulisan AudioAmp Lab -->
+    <div class="logo">
+      <span class="tube-dot"></span> AudioAmp <span>Lab</span>
+    </div>
+    <!-- Menu navigasi: tiap link sekarang menuju file HTML halamannya sendiri -->
+    <nav>
+      <ul id="navMenu">
+        <li><a class="nav-link" href="../beranda/beranda.html">Beranda</a></li>
+        <li><a class="nav-link" href="../museum/museum.html">Museum</a></li>
+        <li><a class="nav-link" href="../tabung/tabung.html">Tabung</a></li>
+        <li><a class="nav-link" href="../transistor/transistor.html">Transistor</a></li>
+        <li><a class="nav-link active" href="../analisis/analisis.html">Analisis</a></li>
+        <li><a class="nav-link" href="../server/server.html">Server</a></li>
+        <li><a class="nav-link" href="../kontak/kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+    <!-- Lencana kecil penanda server Indonesia -->
+    <div class="server-badge" title="Lab Server Indonesia">
+      🇮🇩 <span>ID-JKT-01</span>
+    </div>
+    <!-- Tombol garis tiga, cuma muncul di layar HP (diatur di CSS) -->
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <!-- ===== ISI HALAMAN ANALISIS ===== -->
+  <main>
+<div class="section">
+        <h2>📊 Analisis Perbandingan</h2>
+        <p class="subtitle">Klik tombol untuk melihat perbandingan teknis secara interaktif.</p>
+        <div class="analisis-buttons">
+          <button class="btn primary" onclick="tampilAnalisis('thd')">Distorsi (THD)</button>
+          <button class="btn primary" onclick="tampilAnalisis('efisiensi')">Efisiensi</button>
+          <button class="btn primary" onclick="tampilAnalisis('harga')">Biaya</button>
+          <button class="btn primary" onclick="tampilAnalisis('suara')">Karakter Suara</button>
+        </div>
+        <div id="analisisOutput" class="analisis-box">
+          <p>Silakan pilih salah satu aspek analisis di atas.</p>
+        </div>
+
+        <table class="tabel">
+          <thead>
+            <tr><th>Parameter</th><th>Tabung Vakum</th><th>Transistor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>THD (Total Harmonic Distortion)</td><td>1–5% (even harmonics)</td><td>0.001–0.1%</td></tr>
+            <tr><td>Efisiensi</td><td>20–40%</td><td>50–80%</td></tr>
+            <tr><td>Daya Output</td><td>5–100W</td><td>10–1000W+</td></tr>
+            <tr><td>Ukuran</td><td>Besar</td><td>Ringkas</td></tr>
+            <tr><td>Umur Komponen</td><td>Terbatas (2000–5000 jam)</td><td>Sangat panjang</td></tr>
+            <tr><td>Harga (perkiraan IDR)</td><td>Rp 5.000.000 – 50.000.000</td><td>Rp 500.000 – 10.000.000</td></tr>
+            <tr><td>Latensi Server ID</td><td colspan="2" style="text-align:center">~12 ms (Jakarta) • ~25 ms (Surabaya) • ~35 ms (Makassar)</td></tr>
+          </tbody>
+        </table>
+      </div>
+  </main>
+
+  <!-- ===== FOOTER (kaki halaman, sama di semua halaman) ===== -->
+<footer>
+    <div class="footer-grid">
+      <div>
+        <h4>🇮🇩 AudioAmp Lab</h4>
+        <p>Museum Digital &amp; Analisis Rekayasa Penguat Sinyal Audio — Tabung vs Transistor.</p>
+      </div>
+      <div>
+        <h4>Lab Server Indonesia</h4>
+        <p>Node: <b>ID-JKT-01</b> (Jakarta)<br />
+           Backup: <b>ID-SUB-02</b> (Surabaya)<br />
+           Status: <span style="color:#00ff88">● Online</span></p>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p>📧 admin@audioamp-lab.id<br />
+           ☎️ +62 21 1234 5678<br />
+           🕐 WIB (UTC+7)</p>
+      </div>
+    </div>
+    <p class="copyright">© 2025 AudioAmp Lab — Museum Digital &amp; Analisis Rekayasa Penguat Sinyal Audio. Di-host di Lab Server Indonesia.</p>
+  </footer>
+
+  <!-- File JavaScript khusus halaman ini, dimuat paling akhir
+       supaya semua elemen HTML di atasnya sudah ada pas JS jalan -->
+  <script src="analisis.js"></script>
+</body>
+</html>

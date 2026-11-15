@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     Halaman Transistor — AudioAmp Lab
+     File ini cuma mengurus 1 halaman saja: penjelasan penguat transistor + tombol simulasi output.
+     Pasangannya: transistor.css (tampilan) dan transistor.js (interaksi),
+     semuanya ada di folder yang sama dengan file ini.
+     ============================================================ -->
+<html lang="id">
+<head>
+  <!-- Pengaturan dasar: huruf UTF-8 dan tampilan responsif di HP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AudioAmp Lab — Museum Digital & Analisis Rekayasa Penguat Sinyal Audio. Lab Server Indonesia." />
+  <!-- Judul yang muncul di tab browser -->
+  <title>Penguat Transistor — AudioAmp Lab</title>
+  <!-- File CSS khusus halaman ini -->
+  <link rel="stylesheet" href="transistor.css" />
+  <!-- Font dari Google Fonts: Orbitron untuk judul, Poppins untuk isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR (bilah navigasi paling atas, sama di semua halaman) =====
+       Isinya: logo, menu 7 halaman, lencana server, dan tombol hamburger untuk HP.
+       Link yang sedang dibuka dikasih class 'active' supaya warnanya oranye. -->
+  <header class="navbar">
+    <!-- Logo: titik oranye berdenyut + tulisan AudioAmp Lab -->
+    <div class="logo">
+      <span class="tube-dot"></span> AudioAmp <span>Lab</span>
+    </div>
+    <!-- Menu navigasi: tiap link sekarang menuju file HTML halamannya sendiri -->
+    <nav>
+      <ul id="navMenu">
+        <li><a class="nav-link" href="../beranda/beranda.html">Beranda</a></li>
+        <li><a class="nav-link" href="../museum/museum.html">Museum</a></li>
+        <li><a class="nav-link" href="../tabung/tabung.html">Tabung</a></li>
+        <li><a class="nav-link active" href="../transistor/transistor.html">Transistor</a></li>
+        <li><a class="nav-link" href="../analisis/analisis.html">Analisis</a></li>
+        <li><a class="nav-link" href="../server/server.html">Server</a></li>
+        <li><a class="nav-link" href="../kontak/kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+    <!-- Lencana kecil penanda server Indonesia -->
+    <div class="server-badge" title="Lab Server Indonesia">
+      🇮🇩 <span>ID-JKT-01</span>
+    </div>
+    <!-- Tombol garis tiga, cuma muncul di layar HP (diatur di CSS) -->
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <!-- ===== ISI HALAMAN TRANSISTOR ===== -->
+  <main>
+<div class="section">
+        <h2>🔷 Penguat Transistor</h2>
+        <div class="split reverse">
+          <img src="https://images.pexels.com/photos/163100/circuit-circuit-board-resistor-computer-163100.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Transistor" />
+          <div>
+            <p>Penguat transistor menggunakan <b>semikonduktor</b> (BJT/MOSFET) sebagai komponen aktif. Sinyal diperkuat melalui kontrol arus/tegangan.</p>
+            <ul>
+              <li>✅ Efisiensi tinggi (hingga 80%)</li>
+              <li>✅ Ukuran ringkas &amp; ringan</li>
+              <li>✅ Distorsi rendah (hifi)</li>
+              <li>❌ Distorsi "keras" saat clipping</li>
+              <li>❌ Suara kadang dianggap "steril"</li>
+            </ul>
+            <button class="btn primary" onclick="simulasi('transistor')">Simulasi Output Transistor</button>
+            <div id="outputTransistor" class="output-box"></div>
+          </div>
+        </div>
+      </div>
+  </main>
+
+  <!-- ===== FOOTER (kaki halaman, sama di semua halaman) ===== -->
+<footer>
+    <div class="footer-grid">
+      <div>
+        <h4>🇮🇩 AudioAmp Lab</h4>
+        <p>Museum Digital &amp; Analisis Rekayasa Penguat Sinyal Audio — Tabung vs Transistor.</p>
+      </div>
+      <div>
+        <h4>Lab Server Indonesia</h4>
+        <p>Node: <b>ID-JKT-01</b> (Jakarta)<br />
+           Backup: <b>ID-SUB-02</b> (Surabaya)<br />
+           Status: <span style="color:#00ff88">● Online</span></p>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p>📧 admin@audioamp-lab.id<br />
+           ☎️ +62 21 1234 5678<br />
+           🕐 WIB (UTC+7)</p>
+      </div>
+    </div>
+    <p class="copyright">© 2025 AudioAmp Lab — Museum Digital &amp; Analisis Rekayasa Penguat Sinyal Audio. Di-host di Lab Server Indonesia.</p>
+  </footer>
+
+  <!-- File JavaScript khusus halaman ini, dimuat paling akhir
+       supaya semua elemen HTML di atasnya sudah ada pas JS jalan -->
+  <script src="transistor.js"></script>
+</body>
+</html>

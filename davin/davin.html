@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     Program Deret Bilangan — file terpisah dari web AudioAmp Lab.
+     Program ini meminta nilai awal & nilai akhir, lalu menampilkan
+     bilangan yang habis dibagi 2 dan juga habis dibagi 3
+     di antara kedua nilai itu.
+     Pasangannya: davin.css (tampilan) dan davin.js (logika hitungnya).
+     ============================================================ -->
+<html lang="id">
+<head>
+    <!-- Pengaturan dasar: huruf UTF-8 dan tampilan responsif di HP -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul yang muncul di tab browser -->
+    <title>Deret Bilangan Genap</title>
+    <!-- File CSS untuk program ini (dulu menempel di dalam HTML pakai <style>) -->
+    <link rel="stylesheet" href="davin.css">
+</head>
+
+<body>
+
+<!-- Kotak putih di tengah halaman: isinya judul, tombol, dan hasil -->
+<div class="container">
+    <!-- Judul program -->
+    <h2>Deret Bilangan Genap</h2>
+
+    <!-- Tombol untuk menjalankan program: pas diklik dia memanggil
+         fungsi hitungDeret() yang ada di davin.js -->
+    <button onclick="hitungDeret()">Mulai Program</button>
+
+    <!-- Kotak hasil: awalnya cuma tulisan petunjuk,
+         nanti isinya diganti oleh JavaScript setelah program jalan -->
+    <div class="hasil" id="hasil">
+        Hasil program akan ditampilkan di sini.
+    </div>
+</div>
+
+<!-- File JavaScript program ini, dimuat paling akhir -->
+<script src="davin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+/*
+  File CSS khusus halaman Server.
+  Isinya: aturan bersama semua halaman (reset, warna, navbar, footer)
+  ditambah aturan khusus halaman ini saja.
+  Dulu semua aturan ini tercampur di 1 file style.css besar,
+  sekarang dipisah per halaman biar gampang dicari kalau mau diubah.
+*/
+
+/* reset: semua elemen dikasih margin & padding 0 biar tampilan konsisten di semua browser */
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+/* variabel warna utama, disimpan di sini biar gampang diganti sekali untuk semua */
+:root {
+  --bg: #0d1117;
+  --bg-alt: #161b22;
+  --accent: #ff8c00;
+  --accent2: #00d4ff;
+  --green: #00ff88;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --border: #21262d;
+}
+
+/* scroll halaman dibuat halus (smooth) pas pindah posisi */
+html {
+  scroll-behavior: smooth;
+}
+
+/* gaya dasar seluruh halaman: font Poppins, latar gelap, teks terang, tinggi minimal se layar */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* semua judul pakai font Orbitron (kesan futuristik) + jarak antar huruf sedikit dilebarkan */
+h1, h2, h3, h4 {
+  font-family: 'Orbitron', sans-serif; letter-spacing: 1px;
+}
+
+/* judul bagian: ukuran 2rem, warna oranye aksen, posisinya di tengah */
+h2 {
+  font-size: 2rem; margin-bottom: 1rem; color: var(--accent); text-align: center;
+}
+
+/* teks kecil di bawah judul, warnanya redup dan di tengah */
+.subtitle {
+  text-align: center; color: var(--muted); margin-bottom: 2rem;
+}
+
+/* bilah navigasi di atas: nempel (sticky) pas halaman di-scroll, isinya menyebar ke kanan-kiri */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 5%; background: rgba(13,17,23,0.98);
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--border); backdrop-filter: blur(10px);
+  gap: 1rem;
+}
+
+/* tulisan logo AudioAmp Lab di kiri navbar */
+.logo {
+  font-family: 'Orbitron'; font-size: 1.3rem; font-weight: 700; white-space: nowrap;
+}
+
+/* kata 'Lab' pada logo dikasih warna oranye aksen */
+.logo span {
+  color: var(--accent);
+}
+
+/* titik bulat oranye di samping logo, dibuat berdenyut pakai animasi pulse (nunjukin tabung menyala) */
+.tube-dot {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 10px var(--accent);
+  animation: pulse 1.5s infinite; margin-right: 4px;
+}
+
+/* animasi denyut: bolak-balik redup-terang untuk titik logo */
+@keyframes pulse {
+  0%,100%{opacity:1} 50%{opacity:0.4}
+}
+
+/* daftar menu navigasi disusun sebaris (flex) tanpa bullet */
+.navbar ul {
+  display: flex; gap: 1.3rem; list-style: none;
+}
+
+/* tampilan tiap link menu: tanpa garis bawah, ada transisi warna pas disentuh kursor */
+.nav-link {
+  color: var(--text); text-decoration: none; font-size: 0.9rem;
+  transition: 0.3s; position: relative; cursor: pointer;
+  padding: 4px 0; user-select: none;
+}
+
+/* link yang sedang aktif / disentuh kursor warnanya jadi oranye */
+.nav-link:hover, .nav-link.active {
+  color: var(--accent);
+}
+
+/* garis bawah oranye di link aktif, munculnya pakai animasi slideIn */
+.nav-link.active::after {
+  content: ''; position: absolute; bottom: -6px; left: 0;
+  width: 100%; height: 2px; background: var(--accent);
+  animation: slideIn 0.3s ease;
+}
+
+/* animasi garis bawah link aktif: melebar dari 0 sampai penuh */
+@keyframes slideIn {
+  from{width:0} to{width:100%}
+}
+
+/* lencana kecil server Indonesia di kanan navbar, latar gradasi merah-putih */
+.server-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: linear-gradient(90deg, #ff0000 0%, #ffffff 50%, #ff0000 100%);
+  color: #000; padding: 4px 10px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 700;
+  border: 1px solid #fff; white-space: nowrap;
+}
+
+/* teks kode server di dalam lencana warnanya hitam biar terbaca */
+.server-badge span {
+  color: #000;
+}
+
+/* tombol garis tiga untuk menu di HP, disembunyikan dulu di layar besar */
+.hamburger {
+  display: none; font-size: 1.5rem; cursor: pointer; color: var(--accent);
+}
+
+/* pembungkus konten utama dibuat fleksibel biar footer selalu terdorong ke bawah */
+#app {
+  flex: 1;
+}
+
+/* gaya dasar semua tombol: bentuk, jarak dalam, dan font-nya */
+.btn {
+  padding: 0.8rem 1.8rem; border-radius: 8px; border: none;
+  cursor: pointer; font-family: 'Poppins'; font-weight: 600;
+  transition: 0.3s; text-decoration: none; display: inline-block;
+  font-size: 0.95rem;
+}
+
+/* tombol utama warnanya oranye dengan teks hitam */
+.btn.primary {
+  background: var(--accent); color: #000;
+}
+
+/* pas kursor di atas tombol utama: tombol naik sedikit + ada bayangan oranye */
+.btn.primary:hover {
+  background: #ffb347; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255,140,0,0.4);
+}
+
+/* tombol kedua: transparan dengan garis tepi oranye */
+.btn.secondary {
+  background: transparent; color: var(--accent); border: 2px solid var(--accent);
+}
+
+/* pas disentuh, tombol kedua berubah jadi oranye penuh */
+.btn.secondary:hover {
+  background: var(--accent); color: #000;
+}
+
+/* pembungkus isi halaman selain beranda: ada ruang (padding) atas-bawah dan tinggi minimal */
+.section {
+  padding: 4rem 5%; min-height: 70vh;
+}
+
+/* animasi muncul perlahan: dari transparan + agak ke bawah, jadi tampil penuh */
+@keyframes fadeIn {
+  from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}
+}
+
+/* kotak hasil simulasi/cek server/pesan kontak: awalnya sembunyi, font-nya monospace kayak terminal */
+.output-box {
+  margin-top: 1rem; padding: 1rem; border-radius: 8px;
+  background: #0d1117; border: 1px solid var(--accent);
+  font-family: 'Courier New', monospace; color: var(--accent2);
+  display: none; font-size: 0.9rem; line-height: 1.8;
+}
+
+/* kalau dapat class 'show' dari JavaScript, kotak hasil ditampilkan */
+.output-box.show {
+  display: block; animation: fadeIn 0.4s;
+}
+
+/* judul di dalam kotak hasil warnanya oranye */
+.output-box strong {
+  color: var(--accent);
+}
+
+/* daftar kartu server disusun pakai grid, dibatasi lebar maksimal 1100px di tengah */
+.server-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+
+/* kartu 1 node server: latar gelap, sudut melengkung, ada transisi pas disentuh */
+.server-card {
+  background: #0d1117; padding: 1.5rem; border-radius: 12px;
+  border: 1px solid var(--border); transition: 0.3s;
+}
+
+/* pas disentuh, kartu server naik sedikit + tepinya jadi biru */
+.server-card:hover {
+  transform: translateY(-5px); border-color: var(--accent2);
+}
+
+/* nama node server warnanya hijau (tanda online) */
+.server-card h4 {
+  color: var(--green); margin-bottom: 0.5rem; font-size: 1.1rem;
+}
+
+/* info kota/latensi di kartu server, warnanya redup */
+.server-card p {
+  color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem;
+}
+
+/* angka latensi di kartu server warnanya biru aksen */
+.server-latency b {
+  color: var(--accent2);
+}
+
+/* rel batang load server: tinggi 8px, latar abu gelap */
+.server-bar {
+  height: 8px; background: #21262d; border-radius: 4px;
+  overflow: hidden; margin: 0.5rem 0;
+}
+
+/* isi batang load: gradasi hijau ke biru, lebarnya sesuai persen load */
+.server-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--green), var(--accent2));
+  transition: width 1s ease;
+}
+
+/* teks persen load di bawah batang, ukurannya lebih kecil (!important biar menang) */
+.server-load {
+  font-size: 0.8rem !important;
+}
+
+
+/* Kaki halaman: latar hitam, ada garis pemisah di atasnya.
+   Catatan: di file style.css lama aturan footer ini terpotong di tengah,
+   jadi di sini aturannya dilengkapi sekalian. */
+footer {
+  padding: 3rem 5% 1.5rem; background: #000000;
+  border-top: 1px solid var(--border); margin-top: auto;
+}
+
+/* Isi footer disusun pakai grid: 3 kolom kalau layar lebar, menumpuk kalau sempit */
+.footer-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem; margin-bottom: 2rem;
+}
+
+/* Judul tiap kolom footer warnanya oranye */
+.footer-grid h4 { color: var(--accent); margin-bottom: 0.8rem; }
+
+/* Teks isi footer warnanya redup dan agak kecil */
+.footer-grid p { color: var(--muted); font-size: 0.9rem; }
+
+/* Tulisan hak cipta paling bawah: di tengah, ada garis pemisah di atasnya */
+.copyright {
+  text-align: center; color: var(--muted); font-size: 0.85rem;
+  border-top: 1px solid var(--border); padding-top: 1.5rem;
+}
+
+/* ===== TAMPILAN HP (layar kecil, maksimal 768px) ===== */
+@media (max-width: 768px) {
+  /* Menu navigasi disembunyikan dulu, baru muncul kalau tombol hamburger diklik */
+  .navbar ul {
+    display: none; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(13,17,23,0.98); padding: 1rem 5%;
+    border-bottom: 1px solid var(--border);
+  }
+  /* Class 'open' ini ditambah/dihapus oleh JavaScript pas hamburger diklik */
+  .navbar ul.open { display: flex; }
+  /* Tombol hamburger baru ditampilkan di layar kecil */
+  .hamburger { display: block; }
+  /* Judul-judul diperkecil sedikit biar muat di layar HP */
+  h2 { font-size: 1.6rem; }
+}

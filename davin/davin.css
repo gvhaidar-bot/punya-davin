@@ -1,0 +1,46 @@
+/*
+  File CSS untuk program deret bilangan (davin.html).
+  Dulu aturan ini menempel di dalam HTML pakai tag <style>,
+  sekarang dipisah ke file sendiri biar rapi kayak halaman lain.
+*/
+
+/* Seluruh halaman: font Arial, latar biru muda, ada ruang di sekeliling */
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf2f8;
+    padding: 30px;
+}
+
+/* Kotak putih di tengah: lebar maksimal 600px, sudut melengkung, ada bayangan */
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #aaa;
+}
+
+/* Judul program: di tengah, warnanya biru */
+h2 {
+    text-align: center;
+    color: #1769aa;
+}
+
+/* Kotak hasil: latar biru sangat muda, jarak antar barisnya lega (line-height 2) */
+.hasil {
+    background: #f1f8ff;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 2;
+}
+
+/* Tombol "Mulai Program": latar biru, teks putih, tanpa garis tepi bawaan */
+button {
+    background: #1769aa;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
