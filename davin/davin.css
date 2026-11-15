@@ -6,41 +6,41 @@
 
 /* Seluruh halaman: font Arial, latar biru muda, ada ruang di sekeliling */
 body {
-    font-family: Arial, sans-serif;
-    background: #eaf2f8;
-    padding: 30px;
+    font-family: Arial, sans-serif; /* jenis huruf yang dipakai */
+    background: #eaf2f8; /* latar belakang elemen (warna atau gradasi) */
+    padding: 30px; /* jarak di dalam elemen, antara tepi elemen dan isinya */
 }
 
 /* Kotak putih di tengah: lebar maksimal 600px, sudut melengkung, ada bayangan */
 .container {
-    max-width: 600px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px #aaa;
+    max-width: 600px; /* lebar maksimal elemen (tidak akan lebih lebar dari ini) */
+    margin: auto; /* jarak di luar elemen, ke elemen lain di sekitarnya */
+    background: white; /* latar belakang elemen (warna atau gradasi) */
+    padding: 25px; /* jarak di dalam elemen, antara tepi elemen dan isinya */
+    border-radius: 12px; /* kelengkungan sudut elemen (makin besar makin bulat) */
+    box-shadow: 0 3px 10px #aaa; /* bayangan elemen (geser x, geser y, blur, warna) */
 }
 
 /* Judul program: di tengah, warnanya biru */
 h2 {
-    text-align: center;
-    color: #1769aa;
+    text-align: center; /* perataan teks (center = di tengah) */
+    color: #1769aa; /* warna teks */
 }
 
 /* Kotak hasil: latar biru sangat muda, jarak antar barisnya lega (line-height 2) */
 .hasil {
-    background: #f1f8ff;
-    padding: 15px;
-    border-radius: 8px;
-    line-height: 2;
+    background: #f1f8ff; /* latar belakang elemen (warna atau gradasi) */
+    padding: 15px; /* jarak di dalam elemen, antara tepi elemen dan isinya */
+    border-radius: 8px; /* kelengkungan sudut elemen (makin besar makin bulat) */
+    line-height: 2; /* jarak antar baris teks */
 }
 
 /* Tombol "Mulai Program": latar biru, teks putih, tanpa garis tepi bawaan */
 button {
-    background: #1769aa;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
+    background: #1769aa; /* latar belakang elemen (warna atau gradasi) */
+    color: white; /* warna teks */
+    padding: 12px 20px; /* jarak di dalam elemen, antara tepi elemen dan isinya */
+    border: none; /* garis tepi elemen (urutannya: ketebalan, gaya garis, warna) */
+    border-radius: 6px; /* kelengkungan sudut elemen (makin besar makin bulat) */
+    cursor: pointer; /* bentuk kursor pas di atas elemen (pointer = tangan, tanda bisa diklik) */
 }
