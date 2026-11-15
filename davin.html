@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deret Bilangan Genap</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #aaa;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1769aa;
+        }
+
+        .hasil {
+            background: #f1f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 2;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Deret Bilangan Genap</h2>
+
+    <button onclick="hitungDeret()">Mulai Program</button>
+
+    <div class="hasil" id="hasil">
+        Hasil program akan ditampilkan di sini.
+    </div>
+</div>
+
+<script>
+function hitungDeret() {
+
+    let awal = parseInt(prompt("Masukkan Nilai Awal:"));
+    let akhir = parseInt(prompt("Masukkan Nilai Akhir:"));
+
+    if (isNaN(awal) || isNaN(akhir)) {
+        alert("Masukkan angka yang benar!");
+        return;
+    }
+
+    let deret = [];
+    let jumlah = 0;
+
+    let langkah = awal <= akhir ? 1 : -1;
+
+    for (let i = awal; langkah > 0 ? i <= akhir : i >= akhir; i += langkah) {
+
+        if (i % 2 === 0 && i % 3 === 0) {
+            deret.push(i);
+            jumlah += i;
+        }
+    }
+
+    document.getElementById("hasil").innerHTML = `
+        <b>Nilai Awal:</b> ${awal}<br>
+        <b>Nilai Akhir:</b> ${akhir}<br>
+        <b>Deret yang tampil:</b> ${deret.length ? deret.join(", ") : "Tidak ada"}<br>
+        <b>Jumlah deret bilangan:</b> ${deret.length} bilangan<br>
+        <b>Jumlah nilai bilangan tersebut:</b> ${jumlah}
+    `;
+}
+</script>
+
+</body>
+</html>
